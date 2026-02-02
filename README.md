@@ -1,13 +1,13 @@
-# PromptDiff
+# PromptsHistoryBook
 
-Visual prompt evolution tracker for AI system prompts. Track how Claude, GPT, and Gemini prompts change over time with beautiful diffs and insights.
+Learn from the prompts that power AI. Analyze themes across AI tool prompts and learn from real examples from Claude, GPT, and Gemini to understand best practices in prompt engineering.
 
 ## Features
 
-- 📊 **Timeline View**: Beautiful vertical timeline showing prompt evolution
-- 🔍 **Visual Diffs**: Side-by-side comparison with highlighted changes
-- 💡 **AI Insights**: Automatically generated explanations of why changes matter
-- 🎨 **Clean UI**: Linear/Raycast-inspired aesthetic
+- 📚 **Theme Analysis**: Explore how different AI tools approach common challenges
+- 🔍 **Real Examples**: See actual prompt excerpts from Claude, GPT, and Gemini
+- 💡 **Key Learnings**: Extract best practices and insights from each tool's approach
+- 📖 **Educational Focus**: Learn actionable techniques for prompt engineering
 
 ## Getting Started
 
@@ -55,20 +55,21 @@ npm start
 ## Project Structure
 
 ```
-promptdiff/
+promptshistorybook/
 ├── app/                    # Next.js app router pages
 │   ├── page.tsx           # Landing page
-│   ├── timeline/          # Timeline views
-│   └── diff/              # Diff comparison views
+│   ├── themes/            # Theme analysis pages
+│   └── tools/             # Tool-specific pages
 ├── components/            # React components
 │   ├── ui/                # shadcn/ui components
-│   ├── timeline/          # Timeline components
-│   ├── diff/              # Diff viewer components
+│   ├── themes/            # Theme components
+│   ├── examples/          # Example display components
 │   └── landing/           # Landing page components
 ├── lib/                   # Utilities and data processing
 │   ├── github.ts          # GitHub API client
-│   ├── diff.ts            # Diff calculation
-│   ├── insights.ts        # Insight generation
+│   ├── themes.ts          # Theme extraction and analysis
+│   ├── examples.ts        # Example extraction
+│   ├── learnings.ts       # Learning generation
 │   └── data/              # Cached prompt data
 └── types/                 # TypeScript types
 ```
