@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, Sparkles } from "lucide-react";
 import Link from "next/link";
 
 export function Hero() {
@@ -21,31 +21,29 @@ export function Hero() {
             transition={{ delay: 0.2, duration: 0.5 }}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6"
           >
-            <Sparkles className="h-4 w-4" />
-            Making the invisible visible
+            <BookOpen className="h-4 w-4" />
+            Learn from the prompts that power AI
           </motion.div>
           
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-6">
-            Track how AI prompts
-            <br />
-            <span className="text-primary">evolve over time</span>
+          <h1 className="text-4xl md:text-6xl font-serif font-bold tracking-tight mb-6">
+            PromptsHistoryBook
           </h1>
           
           <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-            System prompts from Claude, GPT, and Gemini change constantly. 
-            PromptDiff visualizes these changes, showing what changed and why it matters.
+            Analyze themes across AI tool prompts. Learn from real examples from Claude, GPT, and Gemini 
+            to understand best practices in prompt engineering.
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/timeline/claude">
+            <Link href="/themes">
               <Button size="lg" className="group">
-                Explore Timeline
+                Explore Themes
                 <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
               </Button>
             </Link>
-            <Link href="#features">
+            <Link href="/tools/claude">
               <Button size="lg" variant="outline">
-                Learn More
+                Browse Tools
               </Button>
             </Link>
           </div>
@@ -54,4 +52,3 @@ export function Hero() {
     </section>
   );
 }
-

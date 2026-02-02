@@ -1,14 +1,15 @@
 import { Hero } from "@/components/landing/Hero";
 import { FeatureShowcase } from "@/components/landing/FeatureShowcase";
-import { ModelSelector } from "@/components/landing/ModelSelector";
+import { ThemeGrid } from "@/components/landing/ThemeGrid";
+import { ToolSelector } from "@/components/landing/ToolSelector";
 
 export default function Home() {
   return (
     <main>
       <Hero />
       <FeatureShowcase />
-      <ModelSelector />
+      <ThemeGrid />
+      <ToolSelector />
     </main>
   );
 }
-
