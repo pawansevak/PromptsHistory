@@ -51,18 +51,17 @@ export function DiffViewer({ from, to }: DiffViewerProps) {
     type: "added" | "removed" | "unchanged" | "mixed";
   }> = [];
 
-  let currentSection = { start: 0, end: 0, type: "unchanged" as const };
+  let currentSection: { start: number; end: number; type: "added" | "removed" | "unchanged" | "mixed" } = { start: 0, end: 0, type: "unchanged" };
   
   lineDiff.forEach((line, index) => {
-    if (line.type !== currentSection.type && index > 0) {
+    const sectionType = line.type === "modified" ? "mixed" : line.type;
+    if (sectionType !== currentSection.type && index > 0) {
       sections.push({ ...currentSection, end: index - 1 });
-      currentSection = { start: index, end: index, type: line.type };
+      currentSection = { start: index, end: index, type: sectionType };
     } else {
       currentSection.end = index;
-      if (line.type !== "unchanged") {
-        currentSection.type = line.type === "added" || line.type === "removed" 
-          ? line.type 
-          : "mixed";
+      if (sectionType !== "unchanged") {
+        currentSection.type = sectionType;
       }
     }
   });

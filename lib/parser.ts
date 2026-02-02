@@ -51,19 +51,22 @@ export function extractPromptSections(text: string): Array<{
   startLine: number;
   endLine: number;
 }> {
-  const sections: Array<{
-    title: string;
-  content: string;
-  startLine: number;
-  endLine: number;
-  }> = [];
-  
-  const lines = text.split("\n");
-  let currentSection: {
+  type Section = {
     title: string;
     content: string;
     startLine: number;
-  } | null = null;
+    endLine: number;
+  };
+  
+  const sections: Section[] = [];
+  
+  const lines = text.split("\n");
+  interface SectionInProgress {
+    title: string;
+    content: string;
+    startLine: number;
+  }
+  let currentSection: SectionInProgress | null = null;
   
   lines.forEach((line, index) => {
     // Detect section headers (common patterns)
@@ -71,10 +74,12 @@ export function extractPromptSections(text: string): Array<{
                     /^[A-Z][A-Z\s]+:/.test(line) ||
                     /^##/.test(line);
     
-    if (isHeader && currentSection) {
+    if (isHeader && currentSection !== null) {
       // Save previous section
       sections.push({
-        ...currentSection,
+        title: currentSection.title,
+        content: currentSection.content,
+        startLine: currentSection.startLine,
         endLine: index - 1,
       });
       currentSection = null;
@@ -86,15 +91,17 @@ export function extractPromptSections(text: string): Array<{
         content: line + "\n",
         startLine: index,
       };
-    } else if (currentSection) {
+    } else if (currentSection !== null) {
       currentSection.content += line + "\n";
     }
   });
   
   // Add final section
-  if (currentSection) {
+  if (currentSection !== null) {
     sections.push({
-      ...currentSection,
+      title: (currentSection as SectionInProgress).title,
+      content: (currentSection as SectionInProgress).content,
+      startLine: (currentSection as SectionInProgress).startLine,
       endLine: lines.length - 1,
     });
   }

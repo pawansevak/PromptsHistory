@@ -75,11 +75,11 @@ export async function extractPromptFromCommit(
               file.name.endsWith(".md")
           );
           
-          if (promptFile) {
+          if (promptFile && promptFile.download_url) {
             const content = await fetchFileContent(promptFile.download_url);
             if (content) return content;
           }
-        } else if (data.type === "file" && "download_url" in data) {
+        } else if (data.type === "file" && "download_url" in data && data.download_url) {
           const content = await fetchFileContent(data.download_url);
           if (content) return content;
         }
